@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Recom from "./recom";
+import { Suspense } from "react";
 
 export default function Articles() {
   return (
@@ -15,6 +17,13 @@ export default function Articles() {
           <Link href={"/articles/3"}>Article 3</Link>
         </li>
       </ul>
+      <Suspense
+        fallback={
+          <h2 className="text-3xl font-semibold text-blue-500">Loading...</h2>
+        }
+      >
+        <Recom />
+      </Suspense>
     </div>
   );
 }

@@ -18,8 +18,8 @@ const routes = [
     title: "Products",
   },
   {
-    href: "/dashboard",
-    title: "Dashboard",
+    href: "/articles",
+    title: "Articles",
   },
 ];
 

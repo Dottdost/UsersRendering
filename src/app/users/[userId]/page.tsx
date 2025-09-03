@@ -1,31 +1,26 @@
-import { users } from "../../../../data";
+import { User } from "@/types/user";
+
+export async function generateStaticParams() {
+  const responce = await fetch("https://jsonplaceholder.typicode.com/users");
+  const users: User[] = await responce.json();
+
+  return users.map((user) => ({ userId: String(user.id) }));
+}
 
 interface Props {
-  params: { userId: string };
+  params: Promise<{ userId: string }>;
 }
-export async function generateStaticParams() {
-  return users.slice(0, 5).map((u) => ({ userId: u.id }));
-}
-
 export default async function UserInfo({ params }: Props) {
   const { userId } = await params;
-  const user = users.find((u) => u.id === userId);
+  const res = await fetch(
+    `https://jsonplaceholder.typicode.com/users/${userId}`
+  );
+  const user = await res.json();
+
   return (
     <div>
-      <div className="p-4 borser-2 border-red-200">
-        <h1 className="text-4xl font-semibold mb-5">
-          User name - {user?.name}
-        </h1>
-        <h2 className="text-4xl font-semibold mb-5">
-          User adress - {user?.address.city}
-        </h2>
-        <h2 className="text-4xl font-semibold mb-5">
-          User company - {user?.company.name}
-        </h2>
-        <p className="text-red-500 font-semibold text-3xl">
-          Rendered at -{new Date().toLocaleString()}
-        </p>
-      </div>
+      <h2>User Name -{user.name}</h2>
+      <p>Phone - {user.phone}</p>
     </div>
   );
 }
